@@ -20,6 +20,9 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
 // Routes
+app.get('/',((req, res)=>{
+    res.send("Hello we are on Server")
+}))
 app.use('/api/', userRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
