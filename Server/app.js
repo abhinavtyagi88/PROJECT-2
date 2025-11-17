@@ -14,7 +14,7 @@ const app = express();
 
 // Middleware
 app.use(helmet());
-app.use(cors({origin: 'https://twk16944-3001.inc1.devtunnels.ms', credentials: true}));
+app.use(cors({origin: '*', credentials: true}));
 app.use(morgan('combined'));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
