@@ -1,4 +1,4 @@
-import Product from "../models/product.model.js";
+import Product from "../Models/product.model.js";
 import { uploadImages } from "../Middlewares/imageUpload.js";
 
 // Create Product
