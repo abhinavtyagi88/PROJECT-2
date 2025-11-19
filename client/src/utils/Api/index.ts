@@ -1,6 +1,6 @@
 // src/utils/api/index.ts
-
-const API_BASE_URL = 'https://twk16944-3000.inc1.devtunnels.ms/api';
+const API_BASE_URL = 'https://project-2-qc15.onrender.com/api';
+// const API_BASE_URL = 'https://twk16944-3000.inc1.devtunnels.ms/api';
 
 // Generic API response type
 export interface ApiResponse<T = any> {
