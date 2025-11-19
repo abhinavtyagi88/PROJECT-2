@@ -1,49 +1,57 @@
 import { api } from './index';
+import type { Product } from '../Types/products.types';
 
-// Product API endpoints
-export const product = {
-    /**
-     * Fetch all products
-     * @returns {Promise<Array>}
-     */
-    fetchAll: async () => {
-        return await api.get('/products');
-    },
+interface ProductListResponse {
+  success: boolean;
+  data: Product[];
+  pagination: {
+    total: number;
+    page: number;
+    pages: number;
+  };
+}
 
-    /**
-     * Fetch a product by ID
-     * @param {string} id
-     * @returns {Promise<Object>}
-     */
-    fetchById: async (id) => {
-        return await api.get(`/products/${id}`);
-    },
+export const productApi = {
+  // GET /products
+  fetchAll: async (): Promise<Product[]> => {
+    const response = await api.get<ProductListResponse>('/products');
+    return response.data; // works correctly now
+  },
 
-    /**
-     * Create a new product
-     * @param {object} productData
-     * @returns {Promise<Object>}
-     */
-    create: async (productData) => {
-        return await api.post('/products', productData);
-    },
+  // GET /products/:id
+  fetchById: async (id: string): Promise<Product> => {
+    const response = await api.get<{ success: boolean; data: Product }>(`/products/${id}`);
+    return response.data;
+  },
 
-    /**
-     * Update a product by ID
-     * @param {string} id
-     * @param {object} productData
-     * @returns {Promise<Object>}
-     */
-    update: async (id, productData) => {
-        return await api.put(`/products/${id}`, productData);
-    },
+  // POST /products
+  create: async (
+    productData: Omit<Product, '_id' | 'createdAt' | 'updatedAt' | '__v' | 'createdBy' | 'updatedBy'>
+  ): Promise<Product> => {
+    const response = await api.post<{ success: boolean; data: Product }>('/products', productData);
+    return response.data;
+  },
 
-    /**
-     * Delete a product by ID
-     * @param {string} id
-     * @returns {Promise<Object>}
-     */
-    delete: async (id) => {
-        return await api.delete(`/products/${id}`);
-    }
+  // PUT /products/:id
+  update: async (
+    id: string,
+    productData: Partial<Omit<Product, '_id' | 'createdBy' | 'updatedBy' | 'createdAt' | 'updatedAt' | '__v'>>
+  ): Promise<Product> => {
+    const response = await api.put<{ success: boolean; data: Product }>(`/products/${id}`, productData);
+    return response.data;
+  },
+
+  // DELETE /products/:id
+  delete: async (id: string): Promise<{ deletedId: string }> => {
+    const response = await api.delete<{ success: boolean; data: { deletedId: string } }>(
+      `/products/${id}`
+    );
+    return response.data;
+  },
+
+  // GET /products/tags
+  fetchTags: async (): Promise<string[]> => {
+    const response = await api.get<{ success: boolean; data: string[] }>('/products/tags');
+    return response.data;
+  },
 };

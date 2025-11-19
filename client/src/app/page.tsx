@@ -69,24 +69,21 @@ export default function LandingPage() {
   const testimonials = [
     {
       name: 'James K.',
-      role: 'Traveler',
+      designation: 'Traveler',
       src: 'https://i.pinimg.com/1200x/1d/45/cc/1d45cc74fdfe33e2b43c54942f372a77.jpg',
       quote: 'You won\'t regret it. I would like to personally thank you for your outstanding product. Absolutely wonderful!',
-      rating: 5,
     },
     {
       name: 'Sarah M.',
-      role: 'Customer',
+      designation: 'Customer',
       src: 'https://i.pinimg.com/736x/2b/4f/14/2b4f14fb5006c4cb8e884e49f968f593.jpg',
       quote: 'Best quality and amazing service. Highly recommended!',
-      rating: 5,
     },
     {
       name: 'John W.',
-      role: 'Buyer',
+      designation: 'Buyer',
       src: 'https://i.pinimg.com/736x/05/b9/d8/05b9d88b3a584b382f208c0d225adfed.jpg',
       quote: 'I was looking for. Thank you for making it pleasant and hassle free!',
-      rating: 5,
     },
   ];
 

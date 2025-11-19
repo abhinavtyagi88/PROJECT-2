@@ -1,74 +1,41 @@
-import { api } from './index';
+// src/utils/Api/auth.ts
 
-// Auth API endpoints
+import api from '@/utils/Api';
+import type { 
+  SignInData, 
+  SignUpData, 
+  ApiResponse, 
+  AuthData 
+} from '@/utils/Types/auth.types';
+
 export const auth = {
-  /**
-   * Sign up a new user
-   * @param {string} email 
-   * @param {string} password 
-   * @param {object} userData 
-   * @returns {Promise<{user: object, token: string}>}
-   */
-  signup: async (email, password, userData = {}) => {
-    try {
-      const response = await api.post('/signup', {
-        email,
-        password,
-        ...userData
-      });
-
-      // Store token in localStorage if available
-      if (response.token) {
-        localStorage.setItem('token', response.token);
-        console.log('✅ Token stored successfully after signup');
-      }
-
-      return response;
-    } catch (error) {
-      console.error('Signup failed:', error);
-      throw error;
-    }
+  // 👉 SIGNUP
+  signup: async (data: SignUpData) => {
+    return api.post<ApiResponse<AuthData>>('/signup', data);
   },
 
-  /**
-   * Sign in with email and password
-   * @param {string} email 
-   * @param {string} password 
-   * @returns {Promise<{user: object, token: string}>}
-   */
-  signin: async (email, password) => {
-    try {
-      const response = await api.post('/auth/signin', {
-        email,
-        password
-      });
+  // 👉 SIGNIN
+  signin: async (data: SignInData) => {
+    const res = await api.post<ApiResponse<AuthData>>('/auth/signin', data);
 
-      // Store token in localStorage if available
-      if (response.token) {
-        localStorage.setItem('token', response.token);
-        console.log('✅ Token stored successfully');
-      }
-
-      return response;
-    } catch (error) {
-      console.error('Signin failed:', error);
-      throw error;
+    // Save token to localStorage
+    if (res.data.token) {
+      localStorage.setItem('token', res.data.token);
     }
+
+    return res.data; // returns { user, token }
   },
 
-  /**
-   * Sign out the current user
-   * @returns {Promise<void>}
-   */
   signout: async () => {
     try {
       await api.post('/auth/signout');
-    } catch (error) {
-      console.error('Signout API call failed:', error);
     } finally {
       localStorage.removeItem('token');
-      console.log('✅ User signed out and token removed');
     }
+  },
+
+  me: async () => {
+    return api.get<ApiResponse<AuthData['user']>>('/auth/me');
   }
 };
 

@@ -1,5 +1,5 @@
 'use client';
-import { product } from '@/utils/Api/product';
+import { productApi } from '@/utils/Api/product';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/context/Authcontext';
 import { Heart, Edit3, Trash2, Eye } from 'lucide-react'
@@ -76,15 +76,19 @@ export default function ProductsGrid() {
   const fetchProducts = async () => {
     try {
       setLoading(true);
-      const response = await product.fetchAll();
+      const response = await productApi.fetchAll();
+      console.log("##############################",response);
       
       const data = response;
       
-      if (data.success) {
-        setProducts(data.data);
-      } else {
-        throw new Error('Failed to load products');
-      }
+      // normalize incoming products to ensure tags is always an array
+      // response may be an array of products or an object with a `data` property
+      const rawProducts = Array.isArray(data) ? data : (data ?? []);
+      setProducts((rawProducts as any[]).map((p: any) => ({ ...p, tags: p.tags ?? [] })));
+      // if (data.success) {
+      // } else {
+      //   throw new Error('Failed to load products');
+      // }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
     } finally {
@@ -160,14 +164,14 @@ export default function ProductsGrid() {
       <section className="py-4">
         <div className="max-w-7xl mx-auto px-4">
          
-          {products.length === 0 ? (
+          {products?.length === 0 ? (
             <div className="text-center py-16">
               <p className="text-gray-500 text-lg">No products found</p>
               <p className="text-gray-400 mt-2">Create your first product to get started</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-              {products.map((product) => (
+              {products?.map((product) => (
                 <div
                   key={product._id}
                   className="group shadow-sm rounded-lg"
@@ -192,7 +196,9 @@ export default function ProductsGrid() {
                       {
                         user?.role ==="admin" && 
                             <div>
-                                <button className="bg-white text-gray-900 p-3 rounded-full hover:bg-gray-100 transition transform hover:scale-110">
+                                <button className="bg-white text-gray-900 p-3 rounded-full hover:bg-gray-100 transition transform hover:scale-110" 
+                                  onClick={()=> router.push(`products/${product._id}/edit`)}
+                                >
                                   <Edit3 size={20} />
                                 </button>
                                 <button className="bg-white text-gray-900 p-3 rounded-full hover:bg-gray-100 transition transform hover:scale-110">
